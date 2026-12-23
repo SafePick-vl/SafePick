@@ -1,9 +1,8 @@
-
 <!DOCTYPE html>
 <html lang="es" dir="ltr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#1E513A" />
   <title>SafePick · La Vall d'Uixó</title>
   <!-- Tailwind CSS -->
@@ -11,12 +10,12 @@
   <!-- Google Fonts: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script>
     tailwind.config = {
       theme: {
         extend: {
-          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
           colors: {
             brand: {
               DEFAULT: '#1E513A',
@@ -28,382 +27,134 @@
           }
         }
       }
-    };
+    }
   </script>
   <style>
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    body {
-      font-family: 'Inter', system-ui, sans-serif;
-      background-color: #ecefed;
-      color: #16241d;
-      margin: 0;
-      padding: 0;
-      overflow-x: hidden;
-    }
-    .app-shell {
-      max-width: 480px;
-      margin: 0 auto;
-      min-height: 100vh;
-      background-color: #F6F7F6;
-      position: relative;
-      box-shadow: 0 0 36px rgba(0, 0, 0, 0.06);
-    }
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-    .fade-in { animation: fadeIn 0.2s ease-out; }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(5px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .toast-anim {
-      animation: toastIn 0.28s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    @keyframes toastIn {
-      from { opacity: 0; transform: translate(-50%, -14px); }
-      to { opacity: 1; transform: translate(-50%, 0); }
-    }
+    /* Transición suave para la pantalla de carga */
     #splash-screen {
-      background-color: #1E513A;
-      transition: opacity 0.45s ease;
+      transition: opacity 0.5s ease, visibility 0.5s ease;
     }
-    #splash-screen.splash-fade {
+    #splash-screen.hidden-splash {
       opacity: 0;
-      pointer-events: none;
-    }
-    /* Discrete superscript counter for staff Messages tab */
-    .msg-sup {
-      position: relative;
-      top: -0.35em;
-      margin-inline-start: 2px;
-      font-size: 9px;
-      line-height: 1;
-      font-weight: 800;
-      font-variant-numeric: tabular-nums;
-      padding: 1px 3.5px;
-      border-radius: 9999px;
-      display: inline-block;
-    }
-    /* External superscript floating outside top-right of the circular '?' button */
-    .help-circle-wrap {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-    .help-circle-sup {
-      position: absolute;
-      top: -4px;
-      inset-inline-end: -5px;
-      font-size: 9px;
-      line-height: 1;
-      font-weight: 800;
-      font-variant-numeric: tabular-nums;
-      padding: 1.5px 4px;
-      border-radius: 9999px;
-      background-color: #1E513A;
-      color: #ffffff;
-      box-shadow: 0 0 0 1.5px #ffffff;
+      visibility: hidden;
       pointer-events: none;
     }
   </style>
 </head>
-<body>
-  <!-- ===================================================== -->
-  <!-- 1. SPLASH SCREEN INICIAL (#1E513A)                    -->
-  <!-- ===================================================== -->
-  <div id="splash-screen" class="fixed inset-0 z-[100] flex flex-col items-center justify-center">
-    <div class="w-24 h-24 rounded-3xl bg-white/10 border border-white/15 flex items-center justify-center shadow-2xl">
-      <svg class="w-14 h-14 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-        <path d="m9 12 2 2 4-4" />
+<body class="bg-brand-bg font-sans text-gray-800 antialiased">
+
+  <!-- PANTALLA DE CARGA (SPLASH SCREEN) -->
+  <div id="splash-screen" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-brand text-white">
+    <div class="mb-4 flex h-20 w-20 items-center justify-center rounded-2xl bg-white/15 backdrop-blur-sm shadow-lg">
+      <svg class="h-10 w-10 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
       </svg>
     </div>
-    <span class="mt-4 text-white text-2xl font-extrabold tracking-tight">SafePick</span>
-    <span class="mt-1 text-emerald-100/80 text-xs font-medium">La Vall d'Uixó</span>
+    <h1 class="text-2xl font-bold tracking-tight">SafePick</h1>
+    <p class="mt-1 text-sm text-white/80">La Vall d'Uixó</p>
   </div>
 
-  <div id="app" class="app-shell flex flex-col">
-
-    <!-- ===================================================== -->
-    <!-- TOAST / NOTIFICACIÓN FLOTANTE SUPERIOR                -->
-    <!-- ===================================================== -->
-    <div id="toast-wrapper" class="fixed top-4 left-1/2 -translate-x-1/2 z-[80] w-[92%] max-w-[440px] hidden toast-anim">
-      <div class="bg-white border border-slate-200/80 shadow-xl rounded-2xl px-4 py-3.5 flex items-center gap-3">
-        <span class="w-2.5 h-2.5 rounded-full bg-brand shrink-0"></span>
-        <span id="toast-message" class="text-sm font-semibold text-slate-900">Sesión anónima iniciada (#8492)</span>
-      </div>
-    </div>
-
-    <!-- ===================================================== -->
-    <!-- 2. PANTALLA DE LOGIN                                  -->
-    <!-- ===================================================== -->
-    <section id="login-screen" class="flex-1 flex flex-col min-h-screen bg-[#F6F7F6]">
-      <header class="px-4 py-3 bg-white border-b border-slate-100 flex items-center justify-between gap-2 sticky top-0 z-20">
-        <div class="flex items-center gap-2 min-w-0">
-          <div class="w-8 h-8 rounded-xl bg-brand flex items-center justify-center shrink-0">
-            <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-              <path d="m9 12 2 2 4-4" />
+  <!-- APLICACIÓN PRINCIPAL -->
+  <div id="app" class="mx-auto min-h-screen max-w-md bg-white shadow-sm flex flex-col">
+    <!-- Cabecera -->
+    <header class="bg-brand px-5 pt-6 pb-5 text-white rounded-b-3xl shadow-md">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-white/15">
+            <svg class="h-6 w-6 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
             </svg>
           </div>
-          <!-- Public Equipo Gestor button intentionally has NO message counter -->
-          <button
-            id="btn-login-admin"
-            type="button"
-            class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-brand-soft hover:bg-[#dce8e2] text-brand text-[11px] font-bold transition shrink-0"
-          >
-            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-            </svg>
-            <span data-i18n="adminBtn">Equipo Gestor</span>
-          </button>
-        </div>
-
-        <select
-          id="login-lang-select"
-          aria-label="Seleccionar idioma"
-          class="lang-select rounded-xl border border-slate-200 bg-white px-2.5 py-1.5 text-[11px] font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-brand/30 shrink-0 max-w-[144px]"
-        >
-          <option value="es">Español (ES)</option>
-          <option value="va">Valencià (VA)</option>
-          <option value="en">English (EN)</option>
-          <option value="fr">Français (FR)</option>
-          <option value="ar">العربية (AR)</option>
-        </select>
-      </header>
-
-      <main class="flex-1 px-5 py-6 flex flex-col gap-5">
-        <div class="text-center flex flex-col items-center">
-          <div class="w-16 h-16 rounded-2xl bg-brand flex items-center justify-center shadow-lg shadow-emerald-950/15 mb-3">
-            <svg class="w-9 h-9 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-              <path d="m9 12 2 2 4-4" />
-            </svg>
-          </div>
-          <h1 class="text-3xl font-extrabold text-slate-900 tracking-tight">SafePick</h1>
-          <p data-i18n="tagline" class="text-sm font-semibold text-brand-mid mt-1">Innovación Social · Economía Circular</p>
-        </div>
-
-        <div class="space-y-2.5">
-          <div class="bg-white border border-slate-100 rounded-2xl p-3.5 flex items-start gap-3 shadow-sm">
-            <div class="w-10 h-10 rounded-xl bg-brand-soft text-brand flex items-center justify-center shrink-0">
-              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
-                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
-              </svg>
-            </div>
-            <div>
-              <h3 data-i18n="feat1Title" class="text-sm font-bold text-slate-900">Anonimato total garantizado</h3>
-              <p data-i18n="feat1Desc" class="text-xs text-slate-500 mt-0.5 leading-snug">
-                No pedimos nombre, correo ni teléfono. Solo tu código validado por Servicios Sociales.
-              </p>
-            </div>
-          </div>
-
-          <div class="bg-white border border-slate-100 rounded-2xl p-3.5 flex items-start gap-3 shadow-sm">
-            <div class="w-10 h-10 rounded-xl bg-brand-soft text-brand flex items-center justify-center shrink-0">
-              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="3" width="7" height="7" /><rect x="14" y="3" width="7" height="7" />
-                <rect x="3" y="14" width="7" height="7" /><path d="M14 14h3v3h-3zM18 18h3v3h-3zM18 14h3M14 18v3" />
-              </svg>
-            </div>
-            <div>
-              <h3 data-i18n="feat2Title" class="text-sm font-bold text-slate-900">Recogida discreta con QR</h3>
-              <p data-i18n="feat2Desc" class="text-xs text-slate-500 mt-0.5 leading-snug">
-                Reserva online y recoge en taquillas inteligentes sin contacto ni esperas.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <div class="bg-white border border-slate-100 rounded-3xl p-4 shadow-sm space-y-3">
           <div>
-            <label for="access-code-input" data-i18n="codeLabel" class="block text-xs font-bold text-slate-700 mb-1.5">
-              Código o Tarjeta Anónima
-            </label>
-            <input
-              id="access-code-input"
-              type="text"
-              autocomplete="off"
-              class="w-full px-4 py-3.5 rounded-2xl border border-slate-300 bg-white text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand/30 focus:border-brand transition"
-            />
-            <p id="login-error" class="text-xs text-red-600 font-medium mt-1.5 hidden"></p>
-          </div>
-
-          <button
-            id="btn-enter"
-            type="button"
-            class="w-full py-3.5 rounded-2xl bg-brand hover:bg-brand-dark active:scale-[0.99] text-white font-bold text-sm shadow-md shadow-emerald-950/15 transition flex items-center justify-center gap-2"
-          >
-            <span data-i18n="enterBtn">Entrar de forma anónima</span>
-            <span aria-hidden="true">→</span>
-          </button>
-
-          <div class="text-center pt-0.5">
-            <span data-i18n="orPrototype" class="text-xs font-medium text-slate-400">o prueba el prototipo</span>
-          </div>
-
-          <div class="flex justify-center">
-            <button
-              id="btn-demo"
-              type="button"
-              class="w-[86%] py-2 px-3 rounded-xl bg-brand-soft hover:bg-[#dce8e2] border border-[#cde0d6] active:scale-[0.99] text-brand font-semibold text-[11px] transition"
-            >
-              <span data-i18n="demoBtn">Entrar con código de prueba (#8492)</span>
-            </button>
+            <h1 class="text-lg font-bold leading-tight">SafePick</h1>
+            <p class="text-xs text-white/80">Usuario #8492 · Activo</p>
           </div>
         </div>
-
-        <div class="text-center">
-          <button
-            id="btn-open-install"
-            type="button"
-            class="text-xs font-semibold text-[#2563EB] hover:underline underline-offset-2 inline-flex items-center gap-1.5 transition"
-          >
-            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="5" y="2" width="14" height="20" rx="2" ry="2" /><line x1="12" y1="18" x2="12.01" y2="18" />
-            </svg>
-            <span data-i18n="howInstall">¿Cómo instalar en tu móvil?</span>
-          </button>
+        <div class="flex items-center gap-2 rounded-full bg-white/15 px-3 py-1.5 text-xs font-semibold">
+          <span>120 pts</span>
         </div>
+      </div>
 
-        <!-- Centro de ayuda compacto en acordeón -->
-        <div class="bg-white border border-slate-200/80 rounded-2xl shadow-sm overflow-hidden">
-          <button
-            id="btn-toggle-help"
-            type="button"
-            class="w-full px-4 py-3 flex items-center justify-between text-left hover:bg-slate-50 transition"
-          >
-            <span class="flex items-center gap-2 text-xs font-bold text-slate-700">
-              <svg class="w-4 h-4 text-brand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="10" /><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" /><line x1="12" y1="17" x2="12.01" y2="17" />
-              </svg>
-              <span data-i18n="helpCenterTitle">Centro de ayuda</span>
-              <sup class="user-reply-sup hidden msg-sup bg-brand text-white">0</sup>
-            </span>
-            <svg id="help-chevron" class="w-4 h-4 text-slate-400 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="6 9 12 15 18 9" />
-            </svg>
-          </button>
+      <p class="mt-4 text-xs leading-relaxed text-white/90">
+        Potenciamos compartir y reutilizar ropa y material escolar de segunda mano en buen estado para alargar su vida útil.
+      </p>
+    </header>
 
-          <div id="help-accordion-body" class="hidden px-4 pb-4 pt-2 space-y-2 border-t border-slate-100 fade-in">
-            <p data-i18n="helpCenterSub" class="text-[11px] text-slate-500">¿Tienes dudas? Escríbenos de forma anónima.</p>
-            <select id="login-help-topic" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-700">
-              <option value="Consulta general">Consulta general</option>
-              <option value="Código o puntos">Código o puntos</option>
-              <option value="Taquilla o recogida">Taquilla o recogida</option>
-            </select>
-            <textarea
-              id="login-help-text"
-              rows="2"
-              placeholder="Escribe tu mensaje para el equipo gestor..."
-              class="w-full rounded-xl border border-slate-200 bg-slate-50 p-2.5 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand/30 focus:bg-white resize-none"
-            ></textarea>
-            <button
-              id="btn-send-login-help"
-              type="button"
-              class="w-full py-2.5 rounded-xl bg-brand hover:bg-brand-dark text-white text-xs font-bold transition flex items-center justify-center gap-1.5"
-            >
-              <span data-i18n="sendMsgBtn">Enviar mensaje</span>
-            </button>
-            <div id="login-replies-list" class="space-y-2 pt-1"></div>
-          </div>
-        </div>
-      </main>
-    </section>
+    <!-- Contenido -->
+    <main class="flex-1 px-5 py-6 space-y-5">
+      <!-- Acciones rápidas -->
+      <div class="grid grid-cols-2 gap-3">
+        <button onclick="mostrarMensaje('Próximamente podrás reservar una taquilla inteligente en La Vall d\'Uixó.')" class="flex flex-col items-center justify-center rounded-2xl bg-brand-soft p-4 text-brand transition hover:bg-brand/10 active:scale-95">
+          <svg class="mb-2 h-7 w-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+          </svg>
+          <span class="text-sm font-semibold">Depositar</span>
+        </button>
 
-    <!-- ===================================================== -->
-    <!-- 3. APLICACIÓN PRINCIPAL                               -->
-    <!-- ===================================================== -->
-    <div id="main-app" class="hidden flex-1 flex flex-col min-h-screen">
-      <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-100 px-3.5 pt-3 pb-2.5">
-        <div class="flex items-center justify-between gap-2">
-          <div class="flex items-center gap-2.5 min-w-0">
-            <div class="w-9 h-9 rounded-full bg-brand flex items-center justify-center shrink-0">
-              <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                <path d="m9 12 2 2 4-4" />
-              </svg>
+        <button onclick="mostrarMensaje('Escanea el código QR de la taquilla para recoger tu paquete.')" class="flex flex-col items-center justify-center rounded-2xl bg-brand-soft p-4 text-brand transition hover:bg-brand/10 active:scale-95">
+          <svg class="mb-2 h-7 w-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z" />
+          </svg>
+          <span class="text-sm font-semibold">Recoger</span>
+        </button>
+      </div>
+
+      <!-- Estado / Notificación -->
+      <div id="info-box" class="hidden rounded-xl border border-brand/20 bg-brand-soft/60 p-3.5 text-sm text-brand-dark"></div>
+
+      <!-- Puntos SafePick -->
+      <section>
+        <h2 class="mb-3 text-sm font-bold text-gray-700">Puntos SafePick cercanos</h2>
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between rounded-xl border border-gray-100 bg-gray-50 p-3.5">
+            <div>
+              <p class="text-sm font-semibold text-gray-800">Plaza del Centro</p>
+              <p class="text-xs text-gray-500">Disponible 24h · 6 taquillas libres</p>
             </div>
-            <div class="min-w-0">
-              <div class="flex items-center gap-1.5">
-                <span class="text-sm font-extrabold text-slate-900 leading-tight">SafePick</span>
-                <span id="demo-mode-badge" class="hidden px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[9px] font-extrabold uppercase shrink-0">
-                  PRUEBA
-                </span>
-              </div>
-              <div class="flex items-center gap-1.5 text-[11px] font-medium text-slate-500 truncate">
-                <span class="w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span>
-                <span id="header-user-status" class="truncate">Usuario #8492 · Activo</span>
-              </div>
-            </div>
+            <span class="rounded-full bg-green-100 px-2.5 py-0.5 text-xs font-medium text-green-800">Activo</span>
           </div>
 
-          <div class="flex items-center gap-2 shrink-0">
-            <div class="help-circle-wrap">
-              <button
-                id="btn-header-help"
-                type="button"
-                aria-label="Centro de ayuda"
-                title="Centro de ayuda"
-                class="w-9 h-9 rounded-full border border-slate-200 bg-white hover:bg-brand-soft hover:text-brand text-slate-700 text-sm font-extrabold flex items-center justify-center transition shrink-0"
-              >
-                <span>?</span>
-              </button>
-              <sup class="user-reply-sup hidden help-circle-sup">0</sup>
+          <div class="flex items-center justify-between rounded-xl border border-gray-100 bg-gray-50 p-3.5">
+            <div>
+              <p class="text-sm font-semibold text-gray-800">Polideportivo Municipal</p>
+              <p class="text-xs text-gray-500">08:00 - 22:00 · 3 taquillas libres</p>
             </div>
-            <span id="header-points-badge" class="px-3 py-1.5 rounded-full bg-brand-soft text-brand text-xs font-extrabold whitespace-nowrap shrink-0">
-              120 pts
-            </span>
+            <span class="rounded-full bg-green-100 px-2.5 py-0.5 text-xs font-medium text-green-800">Activo</span>
           </div>
         </div>
+      </section>
+    </main>
 
-        <div class="flex items-center justify-between gap-1.5 mt-2.5 pt-2 border-t border-slate-100">
-          <!-- Public Equipo Gestor button intentionally has NO message counter -->
-          <button
-            id="btn-main-admin"
-            type="button"
-            class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-brand-soft hover:bg-[#dce8e2] text-brand text-[11px] font-bold whitespace-nowrap transition shrink-0"
-          >
-            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-            </svg>
-            <span data-i18n="adminBtn">Equipo Gestor</span>
-          </button>
+    <!-- Pie de página -->
+    <footer class="border-t border-gray-100 px-5 py-4 text-center text-xs text-gray-400">
+      SafePick · La Vall d'Uixó · 2026
+    </footer>
+  </div>
 
-          <div class="flex items-center gap-1.5 min-w-0">
-            <select
-              id="main-lang-select"
-              aria-label="Seleccionar idioma"
-              class="lang-select rounded-xl border border-slate-200 bg-white px-2 py-1.5 text-[11px] font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-brand/30 min-w-0 max-w-[122px]"
-            >
-              <option value="es">Español (ES)</option>
-              <option value="va">Valencià (VA)</option>
-              <option value="en">English (EN)</option>
-              <option value="fr">Français (FR)</option>
-              <option value="ar">العربية (AR)</option>
-            </select>
+  <!-- SCRIPT PARA OCULTAR LA PANTALLA VERDE Y GESTIONAR LA APP -->
+  <script>
+    function ocultarSplash() {
+      const splash = document.getElementById('splash-screen');
+      if (splash) {
+        splash.classList.add('hidden-splash');
+      }
+    }
 
-            <button
-              id="btn-logout"
-              type="button"
-              class="px-2.5 py-1.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 text-[11px] font-bold whitespace-nowrap transition shrink-0"
-            >
-              <span data-i18n="logoutBtn">Salir</span>
-            </button>
-          </div>
-        </div>
-      </header>
+    // Ocultar la pantalla de carga 1 segundo después de que cargue la página
+    window.addEventListener('load', () => {
+      setTimeout(ocultarSplash, 1000);
+    });
 
-      <main class="flex-1 overflow-y-auto px-4 pt-4 pb-24">
+    // Seguro extra: si por algún motivo tarda más, ocultarla igualmente a los 2.5 segundos
+    setTimeout(ocultarSplash, 2500);
 
-        <!-- PESTAÑA 1: INICIO / CATÁLOGO -->
-        <section id="tab-home" class="tab-view space-y-4 fade-in">
-          <div class="bg-brand rounded-3xl p-5 text-white flex items-center justify-between gap-4 shadow-md shadow-emerald-950/15">
-            <div class="space-y-1.5 min-w-0">
-              <span data-i18n="bannerTag" class="inline-block px-2.5 py-0.5 rounded-full bg-white/15 text-[10px] font-bold tracking-wider uppercase">
-                ECONOMÍA CIRCULAR
-              </span>
-              <h2 data-i18n="bannerTitle" class="text-xl font-extrabold leading-tight">
-                Reutili
+    function mostrarMensaje(texto) {
+      const box = document.getElementById('info-box');
+      if (box) {
+        box.textContent = texto;
+        box.classList.remove('hidden');
+      }
+    }
+  </script>
+</body>
+</html>
